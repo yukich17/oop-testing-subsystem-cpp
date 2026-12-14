@@ -3,10 +3,10 @@
 ## Technologies
 - C++17
 - Object-Oriented Programming (Polymorphism, Composition, Aggregation)
-- STL (std::shared_ptr, std::vector, std::string)
+- STL (`std::shared_ptr`, `std::vector`, `std::string`)
 - Levenshtein Distance Algorithm (fuzzy string matching)
-- Custom Unit Testing Framework (minitest.h)
-- GNU Make (mingw32-make) & g++
+- Custom Unit Testing Framework (`minitest.h`)
+- GNU Make (`mingw32-make`) & `g++`
 
 This project demonstrates a modular C++ subsystem for managing test questions, editing question banks via CLI, and automatically evaluating answers (including partial credit and typo tolerance), built with OOP principles and covered by unit tests.
 
@@ -45,4 +45,4 @@ This project demonstrates a modular C++ subsystem for managing test questions, e
 - Memory management relies on RAII and smart pointers (`std::shared_ptr`) to prevent leaks across question sets.
 - Question types are decoupled via polymorphism, making it straightforward to add new grading strategies.
 - Compiled binaries (`*.exe`, `*.o`, `obj/`) are excluded from version control via `.gitignore`.
-- Developed as an OOP coursework project at IPSA, Igor Sikorsky Kyiv Polytechnic Institute (KPI).
+- Developed as a multi-lab OOP project at IPSA, Igor Sikorsky Kyiv Polytechnic Institute (KPI).
