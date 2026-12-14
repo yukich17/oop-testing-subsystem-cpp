@@ -1,0 +1,39 @@
+# depslib dependency file v1.0
+1795079071 source:d:\учебники\ООП\лаб1\laba1\main.cpp
+	<iostream>
+	<memory>
+	<vector>
+	"Pitannya.h"
+	"NaborPytan.h"
+
+1794281686 source:d:\учебники\ООП\лаб1\laba1\pitannya.cpp
+	"Pitannya.h"
+	"TekstUtils.h"
+	<algorithm>
+	<sstream>
+	<stdexcept>
+
+1795078638 d:\учебники\ООП\лаб1\laba1\pitannya.h
+	<string>
+	<vector>
+	<memory>
+	<iosfwd>
+
+1795078638 d:\учебники\ООП\лаб1\laba1\naborpytan.h
+	<vector>
+	<string>
+	<memory>
+	"Pitannya.h"
+
+1794316953 source:d:\учебники\ООП\лаб1\laba1\naborpytan.cpp
+	"NaborPytan.h"
+	<stdexcept>
+
+1795078523 d:\учебники\ООП\лаб1\laba1\tekstutils.h
+	<string>
+
+1795078638 source:d:\учебники\ООП\лаб1\laba1\tekstutils.cpp
+	"TekstUtils.h"
+	<algorithm>
+	<vector>
+
