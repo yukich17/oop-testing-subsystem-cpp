@@ -1,23 +1,48 @@
 # Question Management & Automated Grading Subsystem (C++)
 
-Навчальний проєкт з об'єктно-орієнтованого програмування (**ІПСА КПІ**), присвячений проєктуванню та реалізації підсистеми керування питаннями й автоматичного оцінювання відповідей для системи тестування знань.
+## Technologies
+- C++17
+- Object-Oriented Programming (Polymorphism, Composition, Aggregation)
+- STL (std::shared_ptr, std::vector, std::string)
+- Levenshtein Distance Algorithm (fuzzy string matching)
+- Custom Unit Testing Framework (minitest.h)
+- GNU Make (mingw32-make) & g++
 
-## Архітектура та основні модулі
-* **`Pitannya.h / Pitannya.cpp`** — ієрархія класів питань (наслідування та поліморфізм), об'єкти варіантів відповіді, логіка перевірки та нарахування балів (включно з текстовими питаннями, питаннями з вибором та частковим оцінюванням).
-* **`NaborPytan.h / NaborPytan.cpp`** — керування набором питань (агрегація через розумні вказівники `std::shared_ptr`), проходження тесту та формування підсумкового результату (`Rezultat`).
-* **`TekstUtils.h / TekstUtils.cpp`** — утиліти обробки рядків та нечіткого порівняння текстових відповідей на основі алгоритму **відстані Левенштейна** (допуск до друкарських помилок).
-* **`Editor.h / Editor.cpp`** — консольний редактор для створення, перегляду та модифікації банку питань.
-* **`main.cpp`** — точка входу та демонстраційний сценарій роботи підсистеми.
-* **`tests/`** — набір модульних тестів (`minitest.h`) для перевірки логіки оцінювання, утиліт тексту та граничних випадків.
-* **`docs/`** — супровідна документація та схеми архітектури.
+This project demonstrates a modular C++ subsystem for managing test questions, editing question banks via CLI, and automatically evaluating answers (including partial credit and typo tolerance), built with OOP principles and covered by unit tests.
 
-## Стек технологій
-* **Мова:** C++17
-* **Концепції:** ООП (поліморфізм, композиція, агрегація), RAII, розумні вказівники (`std::shared_ptr`), STL
-* **Збірка та тестування:** `g++`, `Makefile` (`mingw32-make`), власний фреймворк модульних тестів (`minitest.h`)
+## Project Structure
+- `Pitannya.h` / `Pitannya.cpp` — Question class hierarchy (`Pytannya`, `TekstovePytannya`, `PytannyaIzVyborom`, `ChastkovePytannya`), option composition (`Variant`), and answer grading logic.
+- `NaborPytan.h` / `NaborPytan.cpp` — Question set manager using `std::shared_ptr` aggregation and test result calculation (`Rezultat`).
+- `TekstUtils.h` / `TekstUtils.cpp` — String normalization and Levenshtein distance calculation for partial text matching.
+- `Editor.h` / `Editor.cpp` — Console-based interactive editor for creating and modifying questions.
+- `main.cpp` — Entry point and interactive demo workflow.
+- `tests/` — Unit test suite (`minitest.h`) covering grading rules, text utilities, and edge cases.
+- `docs/` — Architecture diagrams and supplementary documentation.
+- `Makefile` — Automated build configuration.
 
-## Збірка та запуск
+## Getting Started
 
-### Через Makefile
-```bash
-mingw32-make
+1) Prerequisites
+- `g++` compiler (with C++17 support) installed
+- `mingw32-make` (or `make`) installed
+
+2) Build the project
+- Option A (Using Makefile):
+  `mingw32-make`
+- Option B (Manual compilation via g++):
+  `g++ -std=c++17 -Wall -Wextra main.cpp Pitannya.cpp NaborPytan.cpp TekstUtils.cpp Editor.cpp -o demo.exe`
+  `g++ -std=c++17 -Wall -Wextra tests/*.cpp Pitannya.cpp NaborPytan.cpp TekstUtils.cpp -o tests_bin.exe`
+
+3) Usage & Testing
+- Run the main interactive application:
+  `./demo.exe`
+  Follow the console menu to create, view, or edit questions and run a sample knowledge test. Text answers are automatically evaluated with typo tolerance based on Levenshtein distance.
+- Run the unit test suite:
+  `./tests_bin.exe`
+  Executes automated test cases (`TEST`, `CHECK_EQ`, `CHECK_NEAR`, `CHECK_THROWS`) and prints pass/fail summary to the console.
+
+## Notes
+- Memory management relies on RAII and smart pointers (`std::shared_ptr`) to prevent leaks across question sets.
+- Question types are decoupled via polymorphism, making it straightforward to add new grading strategies.
+- Compiled binaries (`*.exe`, `*.o`, `obj/`) are excluded from version control via `.gitignore`.
+- Developed as an OOP coursework project at IPSA, Igor Sikorsky Kyiv Polytechnic Institute (KPI).
